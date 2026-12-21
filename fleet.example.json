@@ -1,0 +1,5 @@
+{
+  "url": "https://gateway.example.invalid/forward",
+  "forwardUri": "/al/flc/driveAgg/getVehicleOperationByUserAndMonth",
+  "pageSize": 30
+}

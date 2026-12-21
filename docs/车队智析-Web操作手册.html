@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="在车队智析 Web 工作台查运营、定位车辆、核查异常并下载报表。包含可复现的合成示例。">
+<title>车队智析 Web 操作手册</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#183633;--soft:#526e69;--green:#076e5b;--line:#d9e5e2;--pale:#eaf6f1;--deep:#0e463e;--amber:#a34e0b;--orange:#ce7226;--blue:#375f93;--paper:#fff;--gutter:clamp(20px,4vw,54px);scroll-padding-top:20px;font:16px/1.76 "Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;color:var(--ink);background:#f1f6f4}
+html{font-variant-numeric:tabular-nums}body,h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}
+body{overflow-wrap:anywhere}b,strong,h1,h2,h3,th,dt{font-weight:650}
+a{color:var(--green);text-underline-offset:3px}
+a:hover{color:#014438}a:focus-visible{outline:3px solid #df822d;outline-offset:3px}
+code,kbd,samp{font-family:Consolas,"SFMono-Regular","Microsoft YaHei",monospace;font-size:.96em;overflow-wrap:anywhere}
+code,kbd{background:#f0f5f3;padding:.07em .35em;border-radius:4px}
+kbd{border:1px solid var(--line);border-bottom-width:2px;white-space:nowrap}
+.banner{border-bottom:1px solid var(--line);background:white}
+.frame,.bar{max-width:1230px;margin:auto;padding-inline:clamp(14px,3.5vw,45px)}
+.bar,.identity,.launch,.linkrow,.chapter,.tagline,.sheet-end,.map-label{display:flex;align-items:center;gap:12px}
+.bar{padding-block:17px;justify-content:space-between;flex-wrap:wrap}
+.identity{font-size:18px;font-weight:700;letter-spacing:.03em}
+.identity svg{height:35px;width:35px}
+.identity small{font-size:14px;color:var(--soft);border-left:1px solid var(--line);padding-left:12px;font-weight:400;letter-spacing:0}
+.launch{border-radius:8px;padding:8px 14px;font-size:14px;line-height:1.6;font-weight:600;background:var(--green);color:white;text-decoration:none;white-space:nowrap}
+.launch:hover{color:white;background:var(--deep)}
+.launch svg{width:16px;height:16px}
+.frame{display:grid;grid-template-columns:206px minmax(0,1fr);gap:clamp(20px,3vw,42px);align-items:start;padding-block:30px 58px}
+nav{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto}
+nav h2{font-size:14px;color:var(--soft);margin:7px 0 12px 12px}
+nav a{display:flex;gap:13px;align-items:center;border-radius:8px;padding:9px 12px;font-size:15px;color:var(--ink);text-decoration:none}
+nav a:hover{background:#deeee7;color:var(--deep)}
+nav a span{font:13px/1.3 Consolas,monospace;color:var(--green)}
+nav p{font-size:13px;color:var(--soft);margin:14px 12px 0;padding-top:16px;border-top:1px solid #d2e1db}
+article{min-width:0}
+section{padding:clamp(25px,4vw,50px) var(--gutter) 23px;border:1px solid var(--line);background:white;border-radius:16px;box-shadow:0 4px 15px #14372903}
+section+section{margin-top:24px}
+.chapter{gap:10px;color:var(--green);font-size:14px;font-weight:600;letter-spacing:.02em}
+.chapter span{font:600 16px/1.2 Consolas,monospace}
+.chapter:after{content:"";display:block;height:1px;flex:1;background:var(--line);margin-left:4px}
+h1,h2,h3{letter-spacing:.01em;line-height:1.4}
+h1{font-size:clamp(27px,3.9vw,38px);margin:15px 0 8px}
+section h2{font-size:clamp(23px,2.9vw,30px);margin:13px 0 9px}
+h3{font-size:19px;margin:24px 0 10px}
+p+p{margin-top:.65em}
+.lead{color:var(--soft);font-size:1.04em;margin-bottom:18px}
+ol,ul{padding-left:1.55em}
+li+li{margin-top:.48em}li::marker{color:var(--green);font-weight:bold}
+.sheet-end{justify-content:space-between;gap:14px;margin-top:28px;padding-top:15px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+.sheet-end a{white-space:nowrap;text-decoration:none}
+.sheet-end a:hover{text-decoration:underline}
+.sheet-end .folio{display:none}
+.note{margin-top:18px;padding:13px 17px;background:var(--pale);border-left:3px solid #2b9376;border-radius:0 9px 9px 0;font-size:.95em}
+.note strong{color:#065d4c}
+.note.warn{border-color:#d8923f;background:#fff5e7}.note.warn strong{color:#8c480f}
+.linkrow{flex-wrap:wrap;margin:16px 0 13px;gap:8px 20px}
+.linkrow a{display:inline-block;font-weight:600}
+.linkrow a small{display:block;color:var(--soft);font-weight:400;font-size:.8em}
+.tgrid,.split{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0}
+.split>div{border:1px solid var(--line);padding:14px 16px;border-radius:10px}
+.split h3{margin:0 0 6px;font-size:17px;color:var(--green)}
+.split p{font-size:.94em}
+table{border-spacing:0;border-collapse:separate;table-layout:fixed;width:100%;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin:12px 0 0;font-size:.94em;line-height:1.65}
+th,td{text-align:left;vertical-align:top;padding:10px 13px}
+tr+tr>*{border-top:1px solid var(--line)}
+thead th{color:#24574e;background:#eef5f2;border-bottom:1px solid var(--line)}
+tbody th{font-weight:600;color:#204741}
+td+td,th+td,th+th{border-left:1px solid #e1ece8}
+td p{margin:0}
+tbody tr:nth-child(even){background:#fbfcfc}
+.slate{background:#f5f8f7;border-radius:12px;padding:15px 18px;border:1px solid var(--line);font-size:.95em}
+.slate p{display:flex;gap:14px;align-items:flex-start}
+.slate span:first-child{width:1.55em;height:1.55em;display:inline-grid;place-items:center;background:var(--green);color:white;font-weight:600;font-size:.86em;border-radius:50%;flex:none;margin-top:.22em}
+.slate b{display:block;font-size:.91em;color:var(--soft);font-weight:400}
+.slate samp{font-family:inherit;font-size:1em;user-select:all}
+figure{margin:17px 0}
+figcaption{font-size:.85em;color:var(--soft);padding-top:8px;line-height:1.65}
+.sketch{border:1px solid #ceded8;border-radius:12px;background:#f3f7f6;overflow:hidden}
+.sketch svg{display:block;width:100%;height:auto}
+.fig-title{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;font-size:13px;align-items:center;color:var(--soft);background:white;border-bottom:1px solid var(--line)}
+.fig-title b{color:var(--ink);font-size:14px}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.quick a{display:block;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:11px;padding:16px;line-height:1.55;background:#fcfefd}
+.quick a:hover{background:var(--pale);border-color:#82b7a7}
+.quick b{display:block;margin-bottom:4px;color:var(--green)}
+.quick small{display:block;font-size:.86em;color:var(--soft)}
+.quick svg{display:block;height:23px;width:23px;margin-bottom:13px;color:var(--green)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 8px}
+.metrics p{margin:0;border:1px solid var(--line);border-radius:10px;font-size:.8em;padding:12px 13px;color:var(--soft);background:white}
+.metrics p:first-child{background:#086c5b;color:#e6fff8;border-color:var(--green)}
+.metrics b{display:block;font-size:1.5em;line-height:1.5;color:var(--ink);margin-top:2px}
+.metrics p:first-child b{color:white}
+.badge{display:inline-block;font-size:.9em;border-radius:5px;padding:2px 6px;white-space:nowrap;font-weight:600}
+.red{background:#ffede6;color:#a23a1f}.yellow{background:#fff3dd;color:#88500e}.blue{background:#edf4ff;color:#325d91}
+.token{color:#095c4e;font-weight:600}
+.examples{border:1px solid var(--line);border-radius:10px;background:#f4f8f6;padding:13px 18px;margin-top:12px;line-height:1.55}
+.examples samp{display:block;white-space:pre-line;user-select:all;font-size:1em}
+.examples small{color:var(--soft);display:block;margin-bottom:5px}
+.key{display:inline-block;width:.82em;height:.82em;border-radius:50%;margin-right:3px;background:#0a886f}
+.key.hot{background:var(--orange)}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;padding:0;font-size:.94em}
+.checks li{list-style:none;margin:0;display:flex;gap:9px}
+.checks li:before{content:"";width:13px;height:13px;flex:none;border:1.5px solid var(--green);margin-top:.42em;border-radius:3px}
+@media screen and (max-width:940px){
+.frame{display:block;padding-top:16px}
+nav{position:relative;top:auto;max-height:none;display:flex;gap:4px 6px;flex-wrap:wrap;margin-bottom:16px}
+nav h2,nav p{display:none}
+nav a{font-size:14px;gap:6px;padding:6px 9px;background:#e3efe9}
+}
+@media screen and (max-width:640px){
+:root{font-size:15px;--gutter:17px}
+.identity{font-size:16px;gap:7px}.identity svg{height:29px;width:29px}.identity small{display:none}
+.launch{font-size:13px;padding:8px 10px;gap:5px}
+.bar{padding-block:12px}
+.frame{padding-inline:9px}
+nav{gap:5px}nav a{font-size:13px;padding:4px 7px}nav a span{display:none}
+section{border-radius:12px}
+.quick,.split,.checks,.tgrid{grid-template-columns:1fr;gap:9px}
+.quick a{padding:10px 14px;display:grid;grid-template-columns:26px 1fr;column-gap:8px;align-items:center}
+.quick svg{grid-row:1/3;margin:0;align-self:center}
+.metrics{grid-template-columns:1fr 1fr;gap:8px}.metrics p{padding:9px 11px}
+h3{font-size:17px}
+.slate{padding:12px}.slate p{gap:9px}
+.note{padding:10px 12px}
+th,td{font-size:13px;padding:8px 7px}
+.badge{padding:1px 3px;font-size:12px;white-space:normal}
+.fig-title{font-size:11px;padding:8px 10px}
+.fig-title b{font-size:13px}
+.sketch .view{overflow-x:auto}
+.view svg{min-width:560px}
+.sheet-end{font-size:12px;gap:8px}
+}
+@page{size:A4 portrait;margin:14mm 14mm 15mm}
+@media print{
+:root{font-size:10.5pt;line-height:1.58;color:#142a27;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.banner,nav,.sheet-end a{display:none}
+.frame,article,section{display:block;width:auto;margin:0;padding:0;border:0;box-shadow:none;border-radius:0}
+section+section{margin:0;break-before:page}
+h1{font-size:22pt;margin:6pt 0}
+section h2{font-size:18pt;margin:6pt 0}
+h3{font-size:12pt;margin:12pt 0 5pt}
+h1,h2,h3,.chapter{break-after:avoid}
+figure,li,.note,.metrics,.slate,.quick,.split,tr,.sheet-end,.examples{break-inside:avoid}
+.chapter,.fig-title,.fig-title b{font-size:9pt}.chapter span{font-size:10pt}
+.lead{margin-bottom:8pt}
+table{font-size:10pt;line-height:1.55;margin-top:7pt}
+th,td{padding:5pt 7pt}
+.split,.quick,.note,.metrics,figure,.linkrow{margin:9pt 0}
+.split>div,.slate,.quick a,.metrics p,.note{padding:7pt 9pt}
+.quick svg{width:16pt;height:16pt;margin-bottom:5pt}
+.split h3{font-size:11pt}
+.fig-title{padding:4pt 8pt}
+figcaption{font-size:9pt;padding-top:4pt}
+.sheet-end{margin-top:14pt;padding-top:7pt;color:var(--soft);font-size:9pt}
+.sheet-end .folio{display:block}
+.linkrow a{color:var(--ink);text-decoration:none}
+}
+</style>
+</head>
+<body id="top">
+<header class="banner">
+<div class="bar">
+<div class="identity"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#087f6b"/><path d="M8 30 18 12h17l-3 5H21l-2.2 4h10L26 26h-10l-2.4 4z" fill="white"/><path d="M22 30h7l3-5h-7z" fill="#a7e8bc"/></svg>车队智析<small>Web 操作手册</small></div>
+<a class="launch" href="http://127.0.0.1:8766/#cockpit" target="_blank" rel="noopener noreferrer">打开经营驾驶舱<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg></a>
+</div>
+</header>
+<div class="frame">
+<nav aria-label="手册目录">
+<h2>手册目录</h2>
+<a href="#start"><span>01</span>开始使用</a>
+<a href="#chat"><span>02</span>自然语言对话</a>
+<a href="#fleet"><span>03</span>车队经营驾驶舱</a>
+<a href="#vehicle"><span>04</span>按 VIN 查询</a>
+<a href="#map"><span>05</span>地图和常跑城市</a>
+<a href="#alerts"><span>06</span>智能异常诊断</a>
+<a href="#report"><span>07</span>报告与 Excel</a>
+<a href="#help"><span>08</span>常见问题</a>
+<p>手册可离线阅读。按 <kbd>Ctrl</kbd> + <kbd>P</kbd> 打印或另存为 PDF，建议选 A4 纵向并关闭浏览器页眉和页脚。</p>
+</nav>
+<article>
+
+<section id="start" aria-labelledby="s1">
+<div class="chapter"><span>01</span> 开始使用</div>
+<h1 id="s1">车队智析 Web 操作手册</h1>
+<p class="lead">从车队月报查到单车位置，再根据核查提示决定下一步看什么。首次使用先用示例数据练习，熟悉流程后再切换到联调数据。</p>
+<div class="quick">
+<a href="#fleet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 3h7v9H3zM14 3h7v5h-7zM3 16h7v5H3zM14 12h7v9h-7z"/></svg><b>看车队表现 →</b><small>按月看里程、出车天数和全网差距</small></a>
+<a href="#vehicle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg><b>查指定车辆 →</b><small>用 VIN 获取末次位置和常跑城市</small></a>
+<a href="#alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 1.8 21h20.4ZM12 9v5m0 3v.4"/></svg><b>查异常原因 →</b><small>找到触发依据，核对排班和运单</small></a>
+</div>
+<h3>启动工作台</h3>
+<ol>
+<li>在已安装项目的电脑上打开 <code>D:\yukuai project\fleet-agent-openjiuwen</code> 文件夹，双击 <code>start-web.cmd</code>。</li>
+<li>保持启动窗口运行。浏览器打开后，确认左下角 <b>openJiuwen</b> 旁显示「已连接」。如未自动打开，请点击下方链接。</li>
+</ol>
+<div class="linkrow">
+<a href="http://127.0.0.1:8766/" target="_blank" rel="noopener noreferrer">智能对话 ↗<small>http://127.0.0.1:8766/</small></a>
+<a href="http://127.0.0.1:8766/#cockpit" target="_blank" rel="noopener noreferrer">经营驾驶舱示例 ↗<small>http://127.0.0.1:8766/#cockpit</small></a>
+</div>
+<h3>第一次练习</h3>
+<ol>
+<li>打开「经营驾驶舱示例」。确认来源为「示例数据」，车队为「示例一车队」，时间为 2025 年 9 月至 11 月，聚焦月为 11 月。</li>
+<li>在「常跑城市」点击「上海市」。地图应从 6 台车筛选为 5 台。点击「清除筛选」恢复全部车辆。</li>
+<li>向下找到「智能异常诊断」，点击「车辆001」，查看该车上报时间、运营天数和常跑城市。</li>
+<li>回到结果上方，点击「综合报告」核对月份，再点击「下载 Excel」保存到本机。</li>
+</ol>
+<p class="note"><strong>练习完成的标志</strong>　示例中有 6 台去重车辆、18 条车辆月记录，驾驶舱工作簿有 11 张表。示例为合成数据，仅用于熟悉操作。首次加载需等待分析工具初始化。</p>
+<footer class="sheet-end"><span>车队智析 Web 操作手册</span><span class="folio">01 / 08</span><a href="#chat">下一节　自然语言对话 →</a></footer>
+</section>
+<section id="chat" aria-labelledby="s2">
+<div class="chapter"><span>02</span> 自然语言对话</div>
+<h2 id="s2">从月度分析追问到综合报告</h2>
+<p class="lead">在左侧点击「新建对话」，再点击右上角显示模型与数据源的按钮。进入「模型与数据源」，先选「本地规则」与「示例数据」的组合。</p>
+<table aria-label="模型和数据来源">
+<colgroup><col style="width:24%"><col></colgroup>
+<thead><tr><th>选项</th><th>什么时候使用</th></tr></thead>
+<tbody>
+<tr><th>本地规则</th><td>适合明确的车队名、年月和固定问法。配合示例数据可离线练习。</td></tr>
+<tr><th>DeepSeek</th><td>适合复杂的运营问题。阅读页面的数据发送和费用提示，确认有权使用后再点「同意并继续」。</td></tr>
+<tr><th>示例数据</th><td>使用合成车辆，运营数据和常跑城市覆盖 2025 年 9 至 11 月。只有日均里程提供全网基准。</td></tr>
+<tr><th>联调数据</th><td>通过业务接口查询授权数据。使用本地规则时仍需业务网络可用。</td></tr>
+</tbody>
+</table>
+<h3>在同一对话中逐条发送</h3>
+<div class="slate">
+<p><span>1</span><span class="say"><samp>分析示例一车队2025年9月至11月的运营情况</samp><b>确认答复含 3 个月、6 台车、18 条车辆月记录。</b></span></p>
+<p><span>2</span><span class="say"><samp>跟全网比呢？</samp><b>沿用上轮车队和月份，查看同车型、同能源的日均里程差距。</b></span></p>
+<p><span>3</span><span class="say"><samp>生成综合诊断报告和 Excel</samp><b>有数据时出现报告卡片和下载入口。点击报告中的「驾驶舱」也能查看地图。</b></span></p>
+<p><span>4</span><span class="say"><samp>查看车辆分布和常跑城市</samp><b>进入驾驶舱。点击「返回对话」继续原来的问答。</b></span></p>
+</div>
+<h3>调整查询范围</h3>
+<p>点击「车队与月份」，输入车队全名、开始月份、结束月份和分析内容。查单月时可将结束月份留空。点「填入问题」，检查内容后按 <kbd>Enter</kbd> 发送，<kbd>Shift</kbd> + <kbd>Enter</kbd> 换行。</p>
+<p>追问「只看 10 月」会缩小范围。想加回 11 月时，发送「加上 11 月一起比」。展开「工具调用过程」可核对选中的工具、分页、结果复用情况和耗时。更换模式会新建对话。</p>
+<p class="note warn"><strong>在线分析会产生用量</strong>　提问、车队名、上下文、工具参数和脱敏汇总或诊断状态可能发给 DeepSeek。不要在聊天框输入 VIN、个人信息、凭证或密钥。查车辆请用驾驶舱内的专用入口。</p>
+<footer class="sheet-end"><span>车队智析 Web 操作手册</span><span class="folio">02 / 08</span><a href="#fleet">下一节　车队经营驾驶舱 →</a></footer>
+</section>
+<section id="fleet" aria-labelledby="s3">
+<div class="chapter"><span>03</span> 车队经营驾驶舱</div>
+<h2 id="s3">选车队、查区间、切换聚焦月</h2>
+<p class="lead">从左侧「经营驾驶舱」进入，或在已有对话的报告里点击「驾驶舱」。从对话进入时，先核对系统带入的车队、数据来源和月份。</p>
+<figure>
+<div class="sketch">
+<div class="fig-title"><b>驾驶舱顶部示意</b><span>合成示例，图中按钮仅作说明</span></div>
+<div class="view">
+<svg viewBox="0 0 760 178" role="img" aria-labelledby="fig1title fig1desc">
+<title id="fig1title">驾驶舱查询栏、聚焦月和结果入口</title>
+<desc id="fig1desc">第一行从左至右为数据源、车队全名、起止月份和查询车队。第二行在车队名右侧切换聚焦月，最右侧为工作流、综合报告、下载 Excel。</desc>
+<g fill="white" stroke="#d3e1dd"><rect x="17" y="19" width="111" height="37" rx="7"/><rect x="137" y="19" width="201" height="37" rx="7"/><rect x="347" y="19" width="121" height="37" rx="7"/><rect x="496" y="19" width="121" height="37" rx="7"/><rect x="223" y="78" width="100" height="36" rx="7"/><rect x="445" y="78" width="79" height="36" rx="7"/><rect x="533" y="78" width="91" height="36" rx="7"/></g>
+<g fill="#087b65"><rect x="627" y="19" width="116" height="37" rx="7"/><rect x="633" y="78" width="110" height="36" rx="7"/></g>
+<g font-size="14" fill="#193e36" text-anchor="middle">
+<text x="72" y="43" fill="#09614e" font-weight="600">示例数据 ⌄</text><text x="151" y="43" text-anchor="start">示例一车队</text><text x="407" y="43">2025年09月</text><text x="482" y="43">至</text><text x="556" y="43">2025年11月</text><text x="685" y="43" fill="white">查询车队</text>
+<text x="18" y="102" font-size="19" font-weight="700" text-anchor="start">示例一车队</text><text x="189" y="101">聚焦月</text><text x="273" y="101">2025-11 ⌄</text><text x="484" y="101">工作流</text><text x="578" y="101">综合报告</text><text x="687" y="101" fill="white">下载 Excel</text>
+</g>
+<g fill="none" stroke="#438777" stroke-width="1.4" stroke-linecap="round"><path d="M72 62v7h55v62M273 120v11M594 120v11"/><path d="M122 127l5 5 5-5M268 127l5 5 5-5M589 127l5 5 5-5"/></g>
+<g fill="#086753" font-weight="600" font-size="14" text-anchor="middle"><text x="127" y="157">① 先确认数据来源</text><text x="283" y="157">② 选择分析月份</text><text x="594" y="157">③ 核对取数过程并下载</text></g>
+</svg>
+</div>
+</div>
+<figcaption>图 1　起止月份控制趋势的时间范围，聚焦月决定本次查看哪一个月的车辆和核查提示。</figcaption>
+</figure>
+<ol>
+<li>在驾驶舱左上方选「联调数据」。输入有权查询的车队<b>完整名称</b>，重新核对自动填入的日期后再查询。</li>
+<li>选已结束的自然月，起止区间含首尾月，一次最多 24 个月。查单月时把起始月份和截至月份设成同一个月。点击「查询车队」。</li>
+<li>在「聚焦月」选择要分析的月份，默认取所选范围的最后一个月。切换会重新查询。需要复核原结果时，请先保存当次 Excel。</li>
+</ol>
+<h3>用合成示例核对四张指标卡</h3>
+<div class="metrics">
+<p>当月车辆<b>6 台</b></p><p>车均日均里程<b>222.5 公里</b></p><p>车均运营天数<b>10.5 天</b></p><p>核查提示<b>3 条</b></p>
+</div>
+<p>示例查询 2025 年 9 至 11 月，聚焦 11 月。每台车每月一条记录，3 个月合计 18 条，跨月去重后是 6 台。平均值按各指标的有效样本计算。同一辆车可有多条提示。</p>
+<p>向下查看「日均里程趋势」和「全网对标」。对标表每格左侧是车队值，右侧是全网值。「—」表示没有有效数据或无法比较。</p>
+<p class="note"><strong>核对取数</strong>　点击「工作流」，查看分页结果、完整性核验、末次位置和常跑城市的有效、无记录及失败数量。聚焦月没有车辆清单时，请先检查车队全名和月份。</p>
+<footer class="sheet-end"><span>车队智析 Web 操作手册</span><span class="folio">03 / 08</span><a href="#vehicle">下一节　按 VIN 查询 →</a></footer>
+</section>
+
+<section id="vehicle" aria-labelledby="s4">
+<div class="chapter"><span>04</span> 按 VIN 查询</div>
+<h2 id="s4">指定车辆，核对位置和常跑城市</h2>
+<p class="lead">已知某几辆车的车辆识别代号（VIN）时，可直接查询。查看整支车队的运营表现或生成月度诊断报告时，请使用「查询车队」。</p>
+<h3>先跑一次两车示例</h3>
+<ol>
+<li>在「经营驾驶舱」左上角选「示例数据」，点击页面右上角的「按 VIN 查询」。</li>
+<li>在「车辆识别代号 VIN」框保留预填的两个示例编号。每行一个，重复的编号只查询一次。</li>
+</ol>
+<div class="examples">
+<small>以下只供示例模式使用</small>
+<samp>TSTFLEET000000001
+TSTFLEET000000002</samp>
+</div>
+<ol start="3" style="margin-top:12px">
+<li>将「查询内容」设为「位置与常跑城市」，将「常跑城市月份」设为 2025 年 11 月，点击「查询车辆」。</li>
+<li>核对「车辆查询结果」中查询车辆、有效定位、有常跑城市三项，示例均应为 2 台。点击车辆代号可核对单车的上报时间和城市列表。</li>
+</ol>
+<h3>按任务选择查询内容</h3>
+<table aria-label="车辆查询内容对照">
+<colgroup><col style="width:27%"><col style="width:25%"><col></colgroup>
+<thead><tr><th>查询内容</th><th>月份要求</th><th>结果怎么看</th></tr></thead>
+<tbody>
+<tr><th>位置与常跑城市</th><td>一个已结束月份</td><td>同时看最新上报点和当月城市。两项分别统计。</td></tr>
+<tr><th>仅末次位置</th><td>无需选择</td><td>看上报时间、地图点位和可用的地址信息。</td></tr>
+<tr><th>仅常跑城市</th><td>一个已结束月份</td><td>看路线类型、城市和可用的停留时长。地图不请求坐标。</td></tr>
+</tbody>
+</table>
+<h3>替换为有权限的联调车辆</h3>
+<p>回到驾驶舱，将数据源改为「联调数据」。重新点击「按 VIN 查询」，输入已获授权的车辆编号和确认有业务记录的月份。每次可查询 1 至 100 台，每个 VIN 由 17 位字母或数字组成，不含 I、O、Q。请勿把完整 VIN 发到聊天框。</p>
+<p class="note"><strong>核对同一台车</strong>　在「车辆明细」右上角选择「两项都有数据」，查看同时有末次位置和常跑城市的车辆数及对应明细。两项汇总数量相同，仍可能对应不同车辆。系统按输入顺序去重编号，首台为「车辆001」。重新查询后请核对新代号。</p>
+<footer class="sheet-end"><span>车队智析 Web 操作手册</span><span class="folio">04 / 08</span><a href="#map">下一节　地图和常跑城市 →</a></footer>
+</section>
+<section id="map" aria-labelledby="s5">
+<div class="chapter"><span>05</span> 地图和常跑城市</div>
+<h2 id="s5">从城市排行找到车辆</h2>
+<p class="lead">「车辆地理分布」显示每辆车最后一次上报的位置。「常跑城市」按所选月份统计。同一辆车可以计入多个城市，每个城市内按车辆去重。</p>
+<figure>
+<div class="sketch">
+<div class="fig-title"><b>车辆地理分布与常跑城市</b><span>合成示例，点位仅示意</span></div>
+<div class="view">
+<svg viewBox="0 0 760 233" role="img" aria-labelledby="fig2title fig2desc">
+<title id="fig2title">地图和排行筛选示意</title>
+<desc id="fig2desc">左侧显示 6 台车的合成点位，带数字的点代表相邻车辆。右侧排行显示常跑上海市的有 5 台、苏州市 4 台。选上海市后，车辆001可能依然出现在南京市。</desc>
+<rect x="15" y="14" width="432" height="205" rx="10" fill="#ecf1e8" stroke="#d6dfd5"/>
+<path d="M16 34q100 54 139 35t110 13 100 5 81 23" stroke="#b2d8e3" stroke-width="8" fill="none"/>
+<path d="M431 14q-38 27-11 70t-6 57q-42 15-64 78h87q10 0 10-10V24q0-10-10-10Z" fill="#c1dfe8"/>
+<ellipse cx="248" cy="149" rx="37" ry="19" fill="#c1dfe8" transform="rotate(-19 248 149)"/>
+<g font-size="13" fill="#315045">
+<rect x="25" y="24" width="88" height="26" rx="6" fill="white"/><text x="69" y="42" text-anchor="middle">已标注 6 台</text>
+<text x="74" y="88">南京</text><text x="175" y="106">常州 / 无锡</text><text x="282" y="141">苏州</text><text x="365" y="102">上海</text><text x="306" y="190">杭州</text>
+</g>
+<g fill="#cb7123" stroke="white" stroke-width="3">
+<circle cx="87" cy="62" r="10"/><circle cx="206" cy="75" r="16"/><circle cx="295" cy="116" r="10"/>
+<circle cx="349" cy="96" r="10" fill="#0d866e"/><circle cx="290" cy="184" r="10" fill="#0d866e"/>
+</g>
+<text x="206" y="80" text-anchor="middle" fill="white" font-size="15" font-weight="700">2</text>
+<g fill="white" stroke="#dde5dd"><rect x="396" y="132" width="37" height="72" rx="8"/><path d="M396 168h37"/></g>
+<path d="M406 150h16m-8-8v16m-8 27h16" fill="none" stroke="#193e36" stroke-width="1.8"/>
+<g font-size="13" fill="#254239">
+<circle cx="36" cy="198" r="5" fill="#0d866e"/><text x="46" y="203">末次位置</text><circle cx="130" cy="198" r="5" fill="#cb7123"/><text x="140" y="203">有提醒</text>
+</g>
+<rect x="459" y="14" width="286" height="205" rx="10" fill="white" stroke="#d7e6e0"/>
+<rect x="469" y="25" width="266" height="29" rx="6" fill="#e4f5ec"/>
+<g font-size="14" fill="#203e36"><text x="481" y="45" font-weight="700">上海市</text><text x="481" y="75">苏州市</text><text x="481" y="105">常州市</text><text x="481" y="135">南京市</text><text x="481" y="165">无锡市</text><text x="481" y="195">杭州市</text></g>
+<g stroke="#ecf3ef" stroke-width="8" stroke-linecap="round"><path d="M551 40h125M551 70h125M551 100h125M551 130h125M551 160h125M551 190h125"/></g>
+<g stroke="#219b7f" stroke-width="8" stroke-linecap="round"><path d="M551 40h125M551 70h100M551 100h75M551 130h50M551 160h50M551 190h25"/></g>
+<g font-size="14" text-anchor="end" fill="#203e36"><text x="721" y="45" font-weight="700">5 台</text><text x="721" y="75">4 台</text><text x="721" y="105">3 台</text><text x="721" y="135">2 台</text><text x="721" y="165">2 台</text><text x="721" y="195">1 台</text></g>
+</svg>
+</div>
+</div>
+<figcaption>图 2　以示例一车队为例，11 月有 5 台车常跑上海市，地图标记反映各自的末次上报位置。</figcaption>
+</figure>
+<h3>按城市筛选，再看单车</h3>
+<ol>
+<li>点击右侧排行中的「上海市」。地图和「车辆明细」只保留常跑该城市的车辆。某台车最后一次在其他城市上报，仍会出现在筛选结果中。</li>
+<li>点击地图标记或「车辆明细」中的车辆代号。核对右侧的末次上报时间、路线类型和常跑城市。城市后的 <b>h</b> 表示小时，未返回时长时只显示城市。</li>
+<li>点「常跑城市排行」退出单车详情，再点「清除筛选」。若明细仍缺车，检查明细右上角是否选中了「全部车辆」。</li>
+</ol>
+<p style="margin-top:12px">选择「两项都有数据」可找出同时命中两类查询的车辆。只有固定路线、末次上报与统计月一致，且定位城市和常跑城市都可核实时，系统才会比较城市差异。</p>
+<h3>看懂地图符号</h3>
+<p><span class="key"></span> 绿色表示末次位置，<span class="key hot"></span> 橙色表示有核查提示。带数字的点包含多台邻近车辆，点击后用左右箭头逐台查看。其中一台有提示，合并标记也会显示橙色。</p>
+<p>拖动地图平移，用 <kbd>+</kbd> 和 <kbd>−</kbd> 缩放，点击「查看全部车辆」恢复视野。地图获得焦点后也可用方向键平移，按 <kbd>Home</kbd> 复位。</p>
+<p class="note warn"><strong>核对时间再解释位置</strong>　上报时间使用北京时间，可能与聚焦月不同。单个点不能还原历史轨迹或证明车辆当前就在原地。GCJ-02 点位与离线参考底图可能有偏移，不用于导航。</p>
+<footer class="sheet-end"><span>车队智析 Web 操作手册</span><span class="folio">05 / 08</span><a href="#alerts">下一节　智能异常诊断 →</a></footer>
+</section>
+<section id="alerts" aria-labelledby="s6">
+<div class="chapter"><span>06</span> 智能异常诊断</div>
+<h2 id="s6">先看证据，再安排核查</h2>
+<p class="lead">向下滚动到「智能异常诊断」。点击「全部级别」筛选提示，点「诊断依据」核对当前规则。先看提示适用于哪一个月、哪一辆车或哪个分组。</p>
+<table aria-label="核查级别说明">
+<colgroup><col style="width:22%"><col></colgroup>
+<thead><tr><th>提示级别</th><th>建议动作</th></tr></thead>
+<tbody>
+<tr><th><span class="badge red">优先核查</span></th><td>重点看零运营日、连续两个月运营不足 10 天的车辆，或连续两个月达到同一全网偏差阈值的分组。优先核对派车、运单和维修记录。</td></tr>
+<tr><th><span class="badge yellow">建议核查</span></th><td>查看单月低运营、里程或能耗偏差。先确认分组、样本数和比较口径，再核对线路、载重、空驶和怠速等业务情况。</td></tr>
+<tr><th><span class="badge blue">信息提示</span></th><td>核对定位时效、城市和月份。点击车辆代号回到地图，结合终端上报和临时运单复核。</td></tr>
+</tbody>
+</table>
+<h3>什么情况下会出现提示</h3>
+<table aria-label="诊断判断条件">
+<colgroup><col style="width:23%"><col></colgroup>
+<thead><tr><th>判断范围</th><th>触发条件</th></tr></thead>
+<tbody>
+<tr><th>全网对标</th><td>同月、同车型、同能源下，日均里程低于全网至少 5 公里、车均运营天数少至少 0.5 天、百公里能耗高至少 5%，或低运营占比高至少 2 个百分点。各项分别判断。</td></tr>
+<tr><th>单车运营</th><td>当月运营不足 10 天。若需判断连续两个月，请将自然上月也包含在查询区间内。</td></tr>
+<tr><th>组内比较</th><td>同月、同车型、同能源下，每项至少 3 个有效样本。日均里程比中位数低至少 20%，或百公里能耗比中位数高至少 15%。</td></tr>
+<tr><th>定位时效</th><td>可用的末次上报时间距本次查询超过 24 小时。缺少位置记录本身并不能证明车辆停运。</td></tr>
+<tr><th>城市差异</th><td>只有固定路线、上报时间和统计月一致、定位城市与常跑城市均可核实时，才检查末次定位城市是否出现在该月常跑城市中。</td></tr>
+</tbody>
+</table>
+<p class="note"><strong>示例复核</strong>　查示例一车队 2025 年 9 至 11 月，聚焦 11 月。车辆001 在 10 月和 11 月各运营 8 天，因此提示「优先核查」。先核实排班、维修及上报记录，再判断原因。</p>
+<p style="margin-top:12px">直接按 VIN 查询只做地理信息核查。完整经营诊断需要车队月度数据。缺失或冲突的指标会跳过有关判断。没有触发提示，仍需结合数据覆盖率评估。</p>
+<footer class="sheet-end"><span>车队智析 Web 操作手册</span><span class="folio">06 / 08</span><a href="#report">下一节　报告与 Excel →</a></footer>
+</section>
+
+<section id="report" aria-labelledby="s7">
+<div class="chapter"><span>07</span> 报告与 Excel</div>
+<h2 id="s7">选择报告版本，保存核查结果</h2>
+<p class="lead">要把经营偏差和城市分布放在同一个工作簿，请从驾驶舱完成「查询车队」，再使用结果上方的「下载 Excel」。</p>
+<div class="split">
+<div><h3>对话中的综合诊断</h3><p>发送「生成综合诊断报告和 Excel」。有有效数据且未要求不保存时，点击报告卡片或下载按钮，可获得 9 张表。普通月报和单独的全网对标可在线查看。</p></div>
+<div><h3>驾驶舱中的车队查询</h3><p>点击「综合报告」预览，再点「下载 Excel」保存 11 张表。完整核查清单可在「智能异常诊断」或第 10 张表查看。按 VIN 单独查询不生成车队月报。</p></div>
+</div>
+<h3>打开工作簿后先看哪张表</h3>
+<table aria-label="工作簿内容">
+<colgroup><col style="width:29%"><col></colgroup>
+<thead><tr><th>工作表</th><th>重点核对</th></tr></thead>
+<tbody>
+<tr><th>01 运营总览</th><td>首先确认车队、时间范围和样本规模，避免与其他月份的结果混用。</td></tr>
+<tr><th>02 至 06</th><td>依次查看里程、运营效率、能耗、环比和低运营分析，找出变化集中出现的月份。</td></tr>
+<tr><th>07 至 09</th><td>在全网对标、诊断建议和统计口径中核对差距、建议动作及指标含义。</td></tr>
+<tr><th>10 经营异常核查</th><td>筛选核查等级，将同一车辆或分组的触发依据和核查建议放在一起看。</td></tr>
+<tr><th>11 车辆城市分布</th><td>对照末次定位车辆数和常跑车辆数。按车辆代号查看匿名明细，地理信息仅到城市级。</td></tr>
+</tbody>
+</table>
+<h3>下载和回看</h3>
+<ol>
+<li>下载完成后查看浏览器下载记录，确认文件扩展名为 <code>.xlsx</code>，打开后核对表数和统计月份。驾驶舱城市筛选用于查看地图和明细，工作簿仍按整次查询导出。</li>
+<li>对话生成的报告可从左侧「报告中心」打开，也可在「最近对话」中继续追问。单个工作区最多保留 20 个对话，每个对话最多 30 轮。</li>
+<li>结束工作前，先下载要保留的文件。如果由你在终端启动服务，可在该终端按 <kbd>Ctrl</kbd> + <kbd>C</kbd> 停止。</li>
+</ol>
+<p class="note warn"><strong>驾驶舱结果只在本次页面保留</strong>　离开、刷新或更改查询前请保存。驾驶舱结果不会写进「报告中心」。对话中的报告随删除对话、服务重启或工作区约两小时无请求而清除。已下载的文件需自行妥善保管。</p>
+<footer class="sheet-end"><span>车队智析 Web 操作手册</span><span class="folio">07 / 08</span><a href="#help">下一节　常见问题 →</a></footer>
+</section>
+<section id="help" aria-labelledby="s8">
+<div class="chapter"><span>08</span> 常见问题</div>
+<h2 id="s8">先确认查询范围，再查工作流</h2>
+<p class="lead">确认页面标注的是「合成示例」还是「业务联调」。点击「工作流」，分别看定位和城市的有效数、无记录数、失败数。需要协助时，只提供脱敏后的月份、数量和错误码。</p>
+<table aria-label="故障和排查建议">
+<colgroup><col style="width:31%"><col></colgroup>
+<thead><tr><th>遇到的情况</th><th>按顺序检查</th></tr></thead>
+<tbody>
+<tr><th>打不开或连接失败</th><td>确认在运行服务的同一台电脑上打开网页，启动窗口没有关闭。双击 <code>start-web.cmd</code>，再访问启动窗口显示的本机地址。默认端口为 8766。</td></tr>
+<tr><th>联调或 DeepSeek 不可选</th><td>请维护人员核对联调配置和模型密钥是否已配置，并在保存重要报告后重启服务。练习可先选「本地规则」和「示例数据」。</td></tr>
+<tr><th>未查到聚焦月车辆</th><td>检查数据源、完整车队名称和已结束月份。切换到有车辆记录的月份。已知授权 VIN 时也可单独查车。</td></tr>
+<tr><th>显示「无记录」</th><td>本次查询未匹配到数据。常跑城市请核对统计月，位置请核对车辆是否有上报。不能将无记录视为停运、停留零小时或离线。</td></tr>
+<tr><th>显示「查询失败」</th><td>展开「查看工作流记录」，核对失败项、失败数量与错误码。检查业务网络和服务状态，稍后仅对需要的范围重试。</td></tr>
+<tr><th>显示「未查询」</th><td>本次没有请求该项。若需要地图和路线，请在「按 VIN 查询」中选择「位置与常跑城市」后重新查询。</td></tr>
+<tr><th>有城市但无地图点位</th><td>确认已查末次位置，清除城市和明细筛选，点「查看全部车辆」。接近经纬度原点（0°，0°）的疑似占位坐标会被排除。没有有效坐标时不会用城市中心补点。「地址未解析」时仍可能有可用坐标。</td></tr>
+<tr><th>没有下载按钮</th><td>核对是否做了车队查询或综合诊断，且有运营数据。若明确提示 Excel 生成失败，可先查看综合报告，再缩短查询区间重试。</td></tr>
+</tbody>
+</table>
+<h3>联调结束前自查</h3>
+<ul class="checks">
+<li>核对车队、数据来源和统计月份</li>
+<li>核对同一车辆的位置与常跑城市</li>
+<li>复核上报时间和提示触发依据</li>
+<li>下载需要保留的报告并核对工作表</li>
+</ul>
+<p class="note"><strong>保护车辆信息</strong>　驾驶舱的地理查询在本机编排，联调时向业务接口提交必要参数。内置地图无需向外部地图服务发送点位。请勿公开本机端口、带有精确位置的页面、完整 VIN 或未脱敏的截图。</p>
+<footer class="sheet-end"><span>车队智析 Web 操作手册</span><span class="folio">08 / 08</span><a href="#top">返回手册顶部 ↑</a></footer>
+</section>
+</article>
+</div>
+</body>
+</html>

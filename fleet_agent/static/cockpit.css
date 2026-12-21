@@ -1,0 +1,130 @@
+/* 驾驶舱与原有对话共用侧栏和报告阅读器。 */
+#cockpit{flex:1;min-width:0;overflow:auto;background:#f4f7f7;font-size:14px;scrollbar-width:thin;font-variant-numeric:tabular-nums}
+#cockpit:not([hidden])~#reader,#workspace:has(#cockpit:not([hidden])) #reader{position:absolute;inset:0;z-index:3}
+#dashTools,.dc-actions,.dc-title,.dc-heading,.dc-name,#scope,.dash-dates,.dc-name label,.dc-metric div,.dc-heading h3{display:flex;align-items:center;gap:10px}
+#dashTools button,#reportDash,.dc-actions button,.dc-actions a.action,#backRank,#clearCity{white-space:nowrap;font-size:13px;padding:7px 11px;gap:6px;color:#176756;border:1px solid #dbe7e3;background:white;border-radius:8px}
+#dashTools button:hover,#reportDash:hover,.dc-actions button:hover,.dc-actions a.action:hover,#backRank:hover,#clearCity:hover{background:#e7f6ee}
+#dashTools #goBack,#backRank,#clearCity{border:none}
+#dashTools svg.icon,#reportDash svg.icon,#cockpit :is(button,a) svg.icon{width:16px;height:16px}
+#vinList{margin-top:6px;border:1px solid #dbe7e2;border-radius:8px;height:105px;resize:vertical;padding:7px 10px;font-size:14px}
+#vinList:focus{border-color:#109777}
+.dash-wrap{max-width:1560px;margin:auto;padding:19px clamp(14px,2vw,34px) 38px}
+#scope{gap:12px}
+#scope :is(input,select,button),.dc-name select,.dc-actions select{font-size:13px;width:auto;height:37px;padding:5px 11px;border-radius:8px;min-width:0}
+#scope #fleetName{flex:1;font-size:14px;min-width:130px}
+#scope #origin{color:#086a5a;font-weight:600}
+#scope button{flex:none;padding:0 17px;font-weight:550}
+.dash-dates{font-size:13px;color:#637775;gap:9px}
+.dash-dates input{color:#294842}
+#dashState{background:white;padding:21px 24px;color:#4f7067;border-radius:12px;margin:20px auto;display:flex;align-items:center;gap:12px}
+#dashState.working:before{content:"";border:2px solid #d0eee5;border-top-color:var(--green);height:14px;width:14px;border-radius:50%;animation:dc-spin .85s linear infinite}
+@keyframes dc-spin{to{transform:rotate(360deg)}}
+#dashState.failed,.dc-note{background:#fff3e6;color:#9b5517}
+.dc-note{padding:10px 14px;margin:7px 0 12px;border-radius:9px;font-size:13px}
+.dc-title,.dc-heading{justify-content:space-between}
+.dc-title{margin:19px 0 14px;flex-wrap:wrap}
+.dc-name{flex-wrap:wrap;gap:9px}
+.dc-name h2{font-size:21px;letter-spacing:.2px;overflow-wrap:anywhere}
+.dc-badge{color:#0c7860;background:#dbf1e9;padding:3px 7px;font-size:12px;border-radius:5px;font-weight:550}
+.dc-name label,.dc-name b{color:#627673;margin-left:7px;font-size:13px;gap:7px;font-weight:400}
+.dc-actions{gap:7px}
+.dc-name select,.dc-actions select{padding:4px 8px;height:32px;color:#284a44}
+.dc-actions a.action{background:#087c66;border-color:#087c66;color:white}
+.dc-actions a.action:hover{background:#066451;color:white}
+.dc-metrics,.dc-split,.dc-trends{display:grid;gap:15px}
+.dc-metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}
+.dc-metric,.dc-panel,#dashSteps{border:1px solid #e2eae8;border-radius:14px;background:white;box-shadow:0 2px 4px #25453803;min-width:0;overflow:hidden}
+.dc-metric{position:relative;padding:15px 19px 13px}
+.dc-metric div{gap:7px;color:#49605e;font-size:13px}
+.dc-metric i{color:#108a71;display:flex;align-items:center;justify-content:center;border-radius:9px;background:#e7f6f0;width:31px;height:31px;position:absolute;top:16px;right:16px}
+.dc-metric i svg.icon{width:17px;height:17px}
+.dc-metric strong{font-size:30px;line-height:1.5;letter-spacing:-.6px;font-weight:650;margin-right:6px}
+.dc-metric span{font-size:13px}
+.dc-metric small,.dc-heading small,.dc-caption,.dc-hint{font-size:12px;color:#6a7d7b}
+.dc-metric small{display:block}
+.dc-metric.lead{background:linear-gradient(118deg,#075f52,#0b886e);color:white;border-color:transparent;isolation:isolate}
+.dc-metric.lead:after{position:absolute;content:"";width:185px;height:185px;right:-48px;bottom:-127px;transform:rotate(-22deg) scaleX(1.55);border-radius:100%;border:1px solid #ffffff22;box-shadow:0 0 0 12px #018468,0 0 0 13px #ffffff1a,0 0 0 24px #078368,0 0 0 25px #ffffff15;z-index:-1}
+.dc-metric.lead :is(div,small){color:#e4fbf4}
+.dc-metric.lead i{color:white;background:#ffffff24}
+.dc-metric.blueish i{color:#4b75c0;background:#eef3ff}
+.dc-metric.warm i{color:#c67525;background:#fff1dd}
+.dc-heading{padding:15px 19px;min-height:55px;flex-wrap:wrap}
+.dc-heading h3{font-size:16px;gap:8px;font-weight:600}
+.dc-heading h3 svg{color:#0c836d}
+.dc-heading small{white-space:nowrap}
+.dc-split{grid-template-columns:minmax(0,1.92fr) minmax(310px,1fr);--mapheight:clamp(282px,39vh,404px)}
+.dc-map,#rank{display:flex;flex-direction:column}
+#mapArea{flex:1;min-height:var(--mapheight);height:var(--mapheight);position:relative}
+#mapArea .fgm{position:absolute;inset:0}
+#rank{max-height:calc(var(--mapheight) + 58px)}
+.dc-ranks,.dc-detail,.dc-months,#dcAlerts,#dcList,.dc-scroll{overflow:auto;scrollbar-width:thin;scrollbar-color:#cadbd6 transparent}
+.dc-ranks{padding:0 16px;flex:1}
+.dc-ranks button{width:100%;display:grid;grid-template-columns:25px 5em 1fr 3.5em;height:16.66%;min-height:37px;padding:0 6px;gap:8px;text-align:left;font-size:13px}
+.dc-ranks button[aria-pressed=true]{background:#e6f5ee}
+.dc-ranks em{color:#829490;font-size:12px;font-weight:550;font-style:normal}
+.dc-ranks button:nth-child(-n+3) em{color:var(--green);font-weight:700}
+.dc-ranks i,.dc-months i{background:#eff4f2;border-radius:6px;height:8px;position:relative;display:block;overflow:hidden}
+.dc-ranks b,.dc-months b{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#17a48b,#5ac5a5);border-radius:6px}
+.dc-ranks button:nth-child(n+4) b,.dc-months b{background:#8bcbbd}
+.dc-ranks strong,.dc-months strong{text-align:right;font-weight:600}
+.dc-hint{padding:10px 20px;color:#718480}
+#clearCity{padding:2px 0}
+.dc-detail{padding:0 20px 14px;font-size:13px}
+.dc-detail small{display:block;margin:10px 0 3px;color:#728582;font-size:12px}
+.dc-detail strong{font-size:17px}
+.dc-detail div span{display:inline-block;background:#eff6f3;padding:4px 7px;margin:3px 6px 2px 0;border-radius:5px;color:#18755e}
+.dc-warn{color:#b06427;margin-top:9px}
+.dc-blank{display:grid;place-content:center;min-height:195px;text-align:center;color:var(--muted);padding:20px;flex:1}
+.dc-caption{display:flex;flex-wrap:wrap;justify-content:space-between;margin:9px 1px 16px;gap:4px}
+#dcAlerts{max-height:420px}
+.dc-overlap{display:flex;flex-wrap:wrap;align-items:center;gap:7px 20px;margin:0 18px 14px;padding:11px 14px;border-radius:9px;background:#f2f8f6;color:#49605e;font-size:13px}
+.dc-overlap strong{color:var(--green);margin-left:3px}
+.dc-overlap small{font-size:12px}
+#pairedCars{margin-left:auto;gap:2px;color:var(--green);font-weight:550}
+.dc-issue{display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:16px;padding:14px 20px;border-top:1px solid #edf2ef}
+.dc-issue p{font-size:13px;color:#607371;line-height:1.65;margin:3px 0}
+.dc-issue strong{font-weight:600}
+.dc-issue>span:last-child{font-size:13px;color:#607371}
+.dc-level{padding:3px 8px;border-radius:6px;font-size:12px;white-space:nowrap}
+.dc-level.high{color:#b34b2f;background:#ffede6}
+.dc-level.medium{color:#985e19;background:#fff4dd}
+.dc-level.info{color:#3d6ba1;background:#eaf3ff}
+#cockpit [data-vehicle],#resetCity{font-size:13px;color:var(--green);gap:3px;white-space:nowrap;padding:3px}
+.dc-trends{grid-template-columns:minmax(250px,.7fr) minmax(0,1.35fr);margin:16px 0}
+.dc-months{padding:0 20px 12px;max-height:250px}
+.dc-months div{display:grid;align-items:center;gap:16px;font-size:13px;grid-template-columns:58px 1fr 4em;min-height:33px}
+.dc-months .focus b{background:#10917b}
+#dcList,.dc-scroll{max-height:450px}
+#cockpit table{width:100%;font-size:13px;border-collapse:collapse;text-align:left;white-space:nowrap}
+#cockpit :is(th,td){border-block:1px solid #eef2f1;padding:11px 15px}
+#cockpit th{position:sticky;top:0;font-size:12px;background:#f8faf9;font-weight:500;color:#647875}
+#cockpit td span{color:#6b807e}
+#cockpit tr.chosen{background:#e7f6f0}
+#checks+.dc-panel,#dashSteps{margin-top:16px}
+.dc-muted{padding:8px 20px 21px;color:#6a7d7b;font-size:13px}
+#dashSteps{padding:7px 20px;font-size:13px;color:#56716b}
+#dashSteps summary:before{content:'›';font-size:20px;line-height:1}
+#dashSteps[open] summary:before{transform:rotate(90deg)}
+@media(max-width:1190px){
+.dc-metrics,.dc-split,.dc-trends{gap:10px}.dc-metric{padding:14px}.dc-metric i{right:11px;top:10px}
+.dc-heading{padding:13px 14px}.dc-name label{margin:0}.dc-ranks{padding:0 10px}#scope{gap:7px}
+#scope :is(input,select,button){padding-inline:7px}.dc-metric small{font-size:11px}
+}
+@media(max-width:1050px){.dc-metric i{width:24px;height:24px}.dc-split{grid-template-columns:1.6fr minmax(295px,1fr)}}
+@media(max-width:820px){
+.dc-split,.dc-trends{grid-template-columns:100%}.dc-split{--mapheight:316px}
+.dc-metrics{grid-template-columns:1fr 1fr}#scope{flex-wrap:wrap}#scope #fleetName{min-width:45%}
+.dash-dates{flex:1}.dash-dates input{flex:1}#scope .dash-dates input{width:100px}
+.dc-title{gap:12px}.dc-title,.dc-name{align-items:center}.dc-name h2{font-size:18px}
+.dc-ranks button{min-height:38px}.dc-detail{max-height:270px}#dashTools{gap:3px}
+}
+@media(max-width:560px){
+#dashTools button{font-size:12px;padding:6px 7px}#dashTools #goBack i,#reportDash svg.icon,#viewSteps svg.icon{display:none}
+#reportDash{padding:6px}.dash-wrap{padding:12px 10px 30px}.dc-name{gap:6px}.dc-name label{font-size:12px}
+.dc-metric{padding:12px 11px}.dc-metric strong{font-size:25px}.dc-metric i{right:9px;top:10px;width:20px;height:20px}
+.dc-metric i svg.icon{width:14px;height:14px}.dc-metric small{font-size:10px}.dc-metric div{font-size:12px}
+.dc-actions{gap:4px}.dc-actions button,.dc-actions a.action,.dc-actions select{padding:6px 7px;font-size:12px}
+.dc-issue{grid-template-columns:1fr auto;gap:7px;padding:12px 14px}.dc-level{justify-self:start}.dc-issue>div{grid-column:1/-1;grid-row:2}
+.dc-heading h3{font-size:15px}.dc-heading{gap:6px}#scope button i{display:none}
+#scope .dash-dates input{width:0;min-width:95px;padding:3px;font-size:12px}
+}

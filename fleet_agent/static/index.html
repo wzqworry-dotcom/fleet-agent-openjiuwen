@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>车队智析 · 租赁小宝</title>
+<link rel="icon" href="/static/mark.svg">
+<link rel="stylesheet" href="/static/app.css">
+<link rel="stylesheet" href="/static/geo-map.css">
+<link rel="stylesheet" href="/static/cockpit.css">
+<script src="/static/geo-base.js" defer></script>
+<script src="/static/geo-map.js" defer></script>
+<script src="/static/app.js" defer></script>
+<script src="/static/cockpit.js" defer></script>
+</head>
+<body>
+<div class="shell" id="shell">
+<div id="shade"></div>
+<aside class="sidebar" id="side">
+  <div class="brand"><img src="/static/mark.svg" alt="">车队智析<button class="iconbtn" id="fold" title="收起侧栏" aria-label="收起侧栏" data-icon="panel"></button></div>
+  <button class="new primary" id="new"><i data-icon="plus"></i>新建对话</button>
+  <button id="dashNav" class="nav"><i data-icon="dashboard"></i>经营驾驶舱</button>
+  <button id="library" class="nav"><i data-icon="files"></i>报告中心<span id="count"></span></button>
+  <div class="history-label">最近对话</div>
+  <div id="history"></div>
+  <div class="sidefoot">
+    <button class="nav" id="guide"><i data-icon="book"></i>使用指南<i data-icon="next"></i></button>
+    <div class="engine"><i class="dot"></i><span>openJiuwen</span><small id="status">连接中</small></div>
+  </div>
+</aside>
+<main>
+  <header>
+    <button class="iconbtn" id="unfold" aria-label="打开侧栏" data-icon="panel"></button>
+    <span class="header-title" id="pageTitle">智能对话</span>
+    <div id="dashTools" hidden>
+      <button id="goBack"><i data-icon="chat"></i>返回对话</button>
+      <button id="vinEntry"><i data-icon="pin"></i>按 VIN 查询</button>
+    </div>
+    <button id="mode" aria-label="选择模型与数据源"><i data-icon="cpu"></i><span id="modelLabel">本地规则</span><b></b><span id="dataLabel">联调数据</span><i data-icon="down"></i></button>
+    <button class="iconbtn" id="help" aria-label="帮助" title="使用指南" data-icon="help"></button>
+  </header>
+  <div id="workspace">
+    <section id="talk">
+      <div id="intro">
+        <img src="/static/truck.svg" alt="" class="illustration">
+        <div class="intro-text"><span class="eyebrow"><i data-icon="spark"></i>车队运营智能助手</span>
+        <h1>你好，我是<span>租赁小宝</span></h1>
+        <p>告诉我车队名称和月份，一起看看运营表现。</p></div>
+      </div>
+      <div id="messages" aria-label="对话记录" hidden></div>
+      <div id="bottom">
+        <div id="suggest" hidden></div>
+        <form id="composer">
+          <textarea id="query" placeholder="输入问题，例如：分析某车队近三个月的运营情况…" rows="2" aria-label="输入问题" maxlength="1500" required></textarea>
+          <div class="controls">
+            <button type="button" id="params" class="pill"><i data-icon="calendar"></i>车队与月份</button>
+            <span id="shortcut">Enter 发送</span><button id="send" type="submit" class="primary" aria-label="发送" data-icon="up"></button>
+          </div>
+        </form>
+      </div>
+      <section id="starters">
+        <div class="caption">试试这样问<button id="rotate"><i data-icon="rotate"></i>换一组</button></div>
+        <div id="examples"></div>
+      </section>
+      <div class="notice" id="notice">分析结果仅供参考，请结合实际业务核实</div>
+    </section>
+    <section id="reader" hidden aria-label="报告预览"></section>
+    <section id="reports" hidden></section>
+    <section id="cockpit" hidden aria-label="车队经营驾驶舱">
+      <div class="dash-wrap">
+        <form id="scope" autocomplete="off">
+          <select id="origin" aria-label="驾驶舱数据源"><option value="demo">示例数据</option><option value="local">联调数据</option></select>
+          <input id="fleetName" required maxlength="100" aria-label="车队全名" placeholder="输入车队全名">
+          <div class="dash-dates"><input id="rangeFrom" type="month" aria-label="起始月份" required> 至 <input id="rangeTo" type="month" aria-label="截至月份" required></div>
+          <button class="primary" id="refreshBoard"><i data-icon="rotate"></i>查询车队</button>
+        </form>
+        <div id="dashState" role="status" hidden></div>
+        <div id="board"></div>
+        <details id="dashSteps" hidden><summary>工作流记录</summary><ul class="trace"></ul></details>
+      </div>
+    </section>
+  </div>
+</main>
+</div>
+<dialog id="modal"><div id="dialogBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

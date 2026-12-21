@@ -1,0 +1,5 @@
+openjiuwen==0.1.22
+python-dotenv>=1.2.1,<2
+XlsxWriter>=3.3.6,<4
+aiohttp>=3.12,<4
+markdown-it-py>=4,<5
